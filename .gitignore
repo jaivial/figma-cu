@@ -1,0 +1,5 @@
+*.pem
+*.key
+.env
+profile/
+*.log

@@ -1,0 +1,14 @@
+#!/bin/sh
+# cu-fork: a second, isolated cu daemon whose browser is the Figma browser.
+# It never touches your normal cu daemon (defaults: HTTP :8790 / CDP :9390).
+# Daemon HTTP :8795, CDP :9395, data in ~/.local/share/cu-fork.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export CU_DAEMON_DIR="${CU_DAEMON_DIR:-$HOME/.local/share/cu-fork}"
+export CU_PORT="${CU_FORK_PORT:-8795}"
+export CU_CDP_PORT="${CU_FORK_CDP_PORT:-9395}"
+export CU_BROWSER="${CU_BROWSER:-$HERE/figma-fork-engine.sh}"
+export CU_HEADLESS=1
+export CU_MODE=fast
+export CU_FAST_CAPTURE=0
+unset CU_DATA_DIR CU_VAULT_HOST CU_PUBLIC_URL CU_MIN_DEFAULT CU_DISPLAY
+exec "${CU_BIN:-cu}" "$@"

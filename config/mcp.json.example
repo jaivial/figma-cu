@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "figma-cu": {
+      "command": "/ABSOLUTE/PATH/TO/figma-cu/bin/cu-fork",
+      "args": ["mcp"],
+      "timeout": 120
+    },
+    "figma-fork": {
+      "command": "figma-mcp-go-fork",
+      "args": [],
+      "env": { "FIGMA_MCP_PORT": "1996" }
+    }
+  }
+}
