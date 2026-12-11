@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "figma-cu": {
-      "command": "/ABSOLUTE/PATH/TO/figma-cu/bin/cu-fork",
+      "command": "/ABSOLUTE/PATH/TO/figma-cu/bin/figma-slim",
       "args": ["mcp"],
       "timeout": 120
     },

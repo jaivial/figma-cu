@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Print the figma-mcp-go plugin wrapper for cu inject (replaces
+# Print the figma-mcp-go plugin wrapper for slimium inject (replaces
 # figma-fork-slim-bridge.mjs). It runs the plugin's code.js inside the Figma
 # page with a shimmed figma.ui that talks to the MCP leader over a WebSocket,
 # and returns "started ...", "already running" or "figma not ready".
 #
 #   figma-fork-wrapper.sh [PORT] [PLUGIN_JS] > wrapper.js
-#   cu inject add figma-fork --match 'https://www.figma.com/design/*' \
-#     --file wrapper.js --retry-ms 3000
+#   figma-slim inject add figma-fork --match 'https://www.figma.com/design/*' \
+#     --file wrapper.js --retry-ms 3000 --keep-open URL
 set -euo pipefail
 PORT="${1:-1996}" PLUGIN="${2:-figma-mcp-go/plugin/code.js}" node - <<'JS'
 const fs = require('fs');

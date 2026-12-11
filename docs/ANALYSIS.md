@@ -28,7 +28,19 @@ Read from the local checkouts of `jaivial/cu` (1.15.0) and `jaivial/slimium` (0.
 - `CU_BROWSER=slimium-chrome` makes it cu's browser (`cu-slim`).
 - Trade-off: a single renderer process (no site isolation). For agent work, not daily browsing.
 
-## Why figma-cu is a separate daemon
+## 2026-12-11: slimium only
+
+slimium 0.3.2 after jaivial/slimium#5 and #8 carries cu's whole agent surface (MCP tools, `inject`,
+`grant`, vault, ask, otp, serp), and its per-session keeper now does what the cu daemon did here: it
+holds the DevTools connection that keeps the `localNetworkAccess` grant alive, re-runs the bridge until
+it settles (`--retry-ms`) and reopens the file (`--keep-open`). So the Figma browser is a slimium
+session started with the Chromium 147 engine (`slimium start --engine … -- --user-agent=…`), and
+`figma-cu` is `slimium --session figma-fork mcp`. Verified on figma.com: the bridge connected in ~6 s and
+the `figma-fork` MCP listed the file and ran `execute_code` in it.
+
+The sections below describe the earlier cu-based design.
+
+## Why figma-cu was a separate daemon
 
 figma.com's desktop-bridge bootstrap does not start on slimium's Chrome 156 engine, so Figma needs a
 different browser binary. A second cu daemon (`cu-fork`) with its own data dir and ports lets the Figma

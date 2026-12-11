@@ -1,0 +1,18 @@
+# ~/.config/systemd/user/figma-slimium.service — the Figma browser as a slimium session.
+# Fill the paths, then: systemctl --user daemon-reload && systemctl --user enable --now figma-slimium
+[Unit]
+Description=Figma browser (slimium session figma-fork, CDP :9395) with the figma-mcp-go bridge
+After=network.target figma-mcp-go-fork-leader.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=FIGMA_ENGINE=/ABSOLUTE/PATH/TO/chrome-headless-shell
+Environment=FIGMA_PROFILE=%h/.cache/figma-fork/profile
+Environment=FIGMA_PLUGIN_JS=/ABSOLUTE/PATH/TO/figma-mcp-go/plugin/code.js
+Environment=FIGMA_FILE_URL=https://www.figma.com/design/KEY
+ExecStart=/ABSOLUTE/PATH/TO/figma-cu/scripts/start.sh
+ExecStop=/ABSOLUTE/PATH/TO/figma-cu/bin/figma-slim stop
+
+[Install]
+WantedBy=default.target

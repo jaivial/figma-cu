@@ -1,0 +1,8 @@
+#!/bin/sh
+# figma-slim: slimium on the Figma browser's session (default "figma-fork").
+#   figma-slim mcp              the MCP server (navigate, snapshot, click, eval, screenshot, tabs, ...)
+#   figma-slim tabs | shot F    any slimium command, on the Figma browser
+# The browser itself is started by scripts/start.sh (or the systemd unit).
+# One shared tab per Figma file: never per-agent tabs here.
+unset SLIM_AGENT
+exec "${SLIMIUM:-slimium}" --session "${FIGMA_SESSION:-figma-fork}" "$@"
