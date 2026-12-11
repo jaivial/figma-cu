@@ -1,5 +1,9 @@
 # figma-cu
 
+> **Superseded by [figma-slimium](https://github.com/jaivial/figma-slimium)** — one MCP server with the
+> figma-mcp-go tools, the browser tools and design→code tools, without the plugin bridge, the WebSocket
+> leader or the Go binary. This repository is kept for reference.
+
 `figma-cu` lets an AI agent drive Figma through [slimium](https://github.com/jaivial/slimium), the
 low-memory browser for agents. The Figma browser is a slimium session (`figma-fork`) logged in to
 figma.com; `bin/figma-slim mcp` is its MCP server (the generic browser tools), and next to it runs the
